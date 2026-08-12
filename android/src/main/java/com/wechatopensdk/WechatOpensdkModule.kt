@@ -656,7 +656,7 @@ class WechatOpensdkModule(context: ReactApplicationContext) : NativeWechatOpensd
   override fun onResp(baseResp: BaseResp) {
     Log.d("WechatOpensdkModule", "收到回调 " + baseResp.errCode)
     val map = Arguments.createMap()
-    map.putInt("errCode", baseResp.errCode)
+    map.putString("errCode", baseResp.errCode.toString())
     map.putString("errStr", baseResp.errStr)
     map.putString("openId", baseResp.openId)
     map.putString("transaction", baseResp.transaction)
